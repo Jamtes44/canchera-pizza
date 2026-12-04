@@ -1,593 +1,466 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="images/logo.jpg">
-  <title>CANCHERA PIZZA — Pizza porteña, fútbol y vermut en Chapinero</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'coral-stripe': '#D93829',
-        'cream-paper': '#F7F1E3',
-        'pitch-black': '#141414',
-        'light-primary': '#A62216',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#C93B2B',
-        'light-on-primary-container': '#FFEFED',
-        'light-secondary': '#96463B',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FD9889',
-        'light-on-secondary-container': '#762E24',
-        'light-tertiary': '#005C82',
-        'light-on-tertiary': '#FFFFFF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-background': '#FFF9EB',
-        'light-on-background': '#1D1C13',
-        'light-surface': '#FFF9EB',
-        'light-surface-dim': '#DFDACC',
-        'light-surface-bright': '#FFF9EB',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F9F3E5',
-        'light-surface-container': '#F3EDDF',
-        'light-surface-container-high': '#EEE8DA',
-        'light-surface-container-highest': '#E8E2D4',
-        'light-on-surface': '#1D1C13',
-        'light-surface-variant': '#FFDAD4',
-        'light-on-surface-variant': '#5A413D',
-        'light-outline': '#8E706B',
-        'light-outline-variant': '#E2BEB9',
-        'light-inverse-surface': '#333027',
-        'light-inverse-on-surface': '#F6F0E2',
-        'light-inverse-primary': '#FFB4A8',
-        'dark-primary': '#FFB4A8',
-        'dark-on-primary': '#690000',
-        'dark-primary-container': '#C93B2B',
-        'dark-on-primary-container': '#FFEFED',
-        'dark-secondary': '#FFB4A8',
-        'dark-on-secondary': '#5B1A12',
-        'dark-secondary-container': '#7B3228',
-        'dark-on-secondary-container': '#FF9F90',
-        'dark-tertiary': '#84CFFF',
-        'dark-on-tertiary': '#00344C',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-background': '#15130C',
-        'dark-on-background': '#E8E2D4',
-        'dark-surface': '#15130C',
-        'dark-surface-dim': '#15130C',
-        'dark-surface-bright': '#3C3930',
-        'dark-surface-container-lowest': '#100E07',
-        'dark-surface-container-low': '#1D1C13',
-        'dark-surface-container': '#222017',
-        'dark-surface-container-high': '#2C2A21',
-        'dark-surface-container-highest': '#37352B',
-        'dark-on-surface': '#E8E2D4',
-        'dark-surface-variant': '#5A413D',
-        'dark-on-surface-variant': '#E2BEB9',
-        'dark-outline': '#A98984',
-        'dark-outline-variant': '#5A413D',
-        'dark-inverse-surface': '#E8E2D4',
-        'dark-inverse-on-surface': '#333027',
-        'dark-inverse-primary': '#B22A1D',
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '2px',
-        'DEFAULT': '4px',
-        'md': '6px',
-        'lg': '8px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'section-mobile': '40px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Barlow Condensed"', 'sans-serif'],
-        'headline': ['"Barlow Condensed"', 'sans-serif'],
-        'title': ['"Barlow Condensed"', 'sans-serif'],
-        'body': ['"Geologica"', 'sans-serif'],
-        'label': ['"Reddit Mono"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['64px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
-        'display-md': ['48px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '800' }],
-        'display-md-mobile': ['30px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
-        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-md': ['26px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '700' }],
-        'title-lg': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
-        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.75px', fontWeight: '700' }],
-        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Geologica:wght@400;600;700&amp;family=Reddit+Mono:wght@600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canchera Pizza, pizza porteña en Chapinero, Bogotá</title>
+<meta name="description" content="Pizza porteña al molde, fainá, vermut y fútbol. Calle 59 #4-15, Chapinero Alto, Bogotá. La esquina futbolera de Bogotá.">
+<meta property="og:title" content="Canchera Pizza">
+<meta property="og:description" content="Pizza, fútbol y vermut. Calle 59 #4-15, Chapinero Alto, Bogotá.">
+<meta property="og:image" content="img/fugazzeta.jpg">
+<link rel="icon" type="image/png" href="img/escudo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salmon:#F4655D;
+  --ladrillo:#B4473A;
+  --verde:#22463A;
+  --crema:#F3E9D6;
+  --blanco:#FFFFFF;
+  --amarillo:#E7C35A;
+  --negro:#1A1512;
+  --display:"Rye", Georgia, serif;
+  --cond:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --text:"Barlow", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--text);color:var(--negro);background:var(--negro);-webkit-font-smoothing:antialiased;line-height:1.5}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem;text-decoration:none;padding:.85em 1.5em;border:3px solid var(--negro);transition:transform .15s ease, box-shadow .15s ease}
+.btn-wa{background:var(--salmon);color:var(--negro);box-shadow:5px 5px 0 var(--negro)}
+.btn-wa:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--negro)}
+.btn-crema{background:var(--blanco);color:var(--negro);box-shadow:5px 5px 0 var(--negro)}
+.btn-crema:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--negro)}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:var(--negro);color:var(--crema);border-bottom:3px solid var(--salmon)}
+.nav .in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:2rem;padding:.55rem clamp(1rem,3vw,2.5rem)}
+.nav .logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav .logo img{height:52px;width:auto}
+.nav .logo span{font-family:var(--cond);font-weight:800;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.05}
+.nav .logo small{display:block;font-weight:600;color:var(--salmon);letter-spacing:.12em;font-size:.78rem}
+.nav ul{display:flex;gap:1.75rem;list-style:none;margin-left:auto}
+.nav ul a{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;font-size:1.02rem}
+.nav ul a:hover{color:var(--salmon)}
+.nav .btn{font-size:1rem;padding:.55em 1.1em;border-color:var(--crema);box-shadow:none}
+.nav .btn:hover{box-shadow:none;transform:none;background:var(--crema)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh - 68px);overflow:hidden;
+  background:repeating-linear-gradient(90deg,var(--salmon) 0 clamp(56px,7vw,104px),var(--blanco) clamp(56px,7vw,104px) clamp(112px,14vw,208px));
+  display:grid;place-items:center;padding:clamp(1.5rem,3vw,2.5rem) 1rem clamp(2rem,4vw,3rem)}
+.stage{position:relative;display:grid;place-items:center;width:100%;max-width:1400px}
+.shield{--h:min(70svh,700px);position:relative;height:var(--h);aspect-ratio:749/798;filter:drop-shadow(0 28px 36px rgba(26,21,18,.45))}
+.shield .rim{position:absolute;inset:0;background:var(--negro);
+  -webkit-mask:url(img/escudo-mask.png) center/contain no-repeat;mask:url(img/escudo-mask.png) center/contain no-repeat}
+.shield .rim2{position:absolute;inset:2.2%;background:var(--blanco);
+  -webkit-mask:url(img/escudo-mask.png) center/contain no-repeat;mask:url(img/escudo-mask.png) center/contain no-repeat}
+.shield .media{position:absolute;inset:5.2%;background:var(--negro) url(img/queso-risa.jpg) center/cover;
+  -webkit-mask:url(img/escudo-mask.png) center/contain no-repeat;mask:url(img/escudo-mask.png) center/contain no-repeat}
+.shield video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.shield video.on{opacity:1}
+
+.wordmark{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-6deg);width:max-content;text-align:center;pointer-events:none}
+.wordmark h1{font-family:var(--display);font-weight:400;font-size:clamp(4rem,13.5vw,13.5rem);line-height:.9;color:var(--crema);letter-spacing:.01em;
+  -webkit-text-stroke:clamp(3px,.5vw,8px) var(--negro);paint-order:stroke fill;text-shadow:0 .06em 0 var(--negro)}
+.wordmark p{display:inline-block;margin-top:clamp(.4rem,1vw,.9rem);background:var(--negro);color:var(--crema);font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(1rem,2vw,1.7rem);padding:.25em .9em}
+
+.corner{position:absolute;background:var(--negro);color:var(--crema);padding:.85rem 1.05rem;max-width:250px;font-family:var(--cond);text-transform:uppercase;line-height:1.1;border:3px solid var(--negro)}
+.corner b{display:block;font-weight:800;font-size:1.45rem;letter-spacing:.02em}
+.corner span{display:block;font-weight:600;font-size:.95rem;letter-spacing:.1em;color:var(--salmon);margin-top:.3rem}
+.c-tl{top:0;left:clamp(0rem,1.5vw,1.5rem)}
+.c-tr{top:0;right:clamp(0rem,1.5vw,1.5rem);text-align:right}
+.c-bl{bottom:0;left:clamp(0rem,1.5vw,1.5rem)}
+.c-br{bottom:0;right:clamp(0rem,1.5vw,1.5rem);text-align:right}
+.c-bl,.c-br{background:var(--blanco);color:var(--negro)}
+.c-bl span,.c-br span{color:var(--ladrillo)}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:clamp(1.2rem,2.5vw,1.8rem);position:relative;z-index:2}
+
+/* ---------- la esquina ---------- */
+.esquina{background:var(--negro);color:var(--crema);padding:clamp(4rem,9vw,8rem) clamp(1rem,4vw,3rem)}
+.esquina .in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.esquina h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.6vw,5.2rem);line-height:1;color:var(--salmon)}
+.esquina .quote{font-size:clamp(1.15rem,1.6vw,1.4rem);margin-top:1.6rem;max-width:30ch;color:var(--crema)}
+.esquina .facts{margin-top:2.4rem;border-top:2px solid rgba(243,233,214,.25)}
+.esquina .facts div{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:2px solid rgba(243,233,214,.25);font-family:var(--cond);text-transform:uppercase;letter-spacing:.05em}
+.esquina .facts dt{font-weight:600;color:rgba(243,233,214,.65);font-size:1.05rem}
+.esquina .facts dd{font-weight:800;font-size:1.2rem;text-align:right}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(70px,8vw,118px);gap:10px}
+.wall figure{overflow:hidden;background:#2a221d}
+.wall img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.wall figure:hover img{transform:scale(1.04)}
+.w1{grid-column:1/4;grid-row:1/4}
+.w2{grid-column:4/7;grid-row:1/3}
+.w3{grid-column:4/7;grid-row:3/6}
+.w4{grid-column:1/4;grid-row:4/6}
+.w5{grid-column:1/3;grid-row:6/8}
+.w6{grid-column:3/7;grid-row:6/8}
+
+/* ---------- carta ---------- */
+.carta{background:var(--blanco);padding:clamp(4rem,9vw,8rem) clamp(1rem,4vw,3rem)}
+.carta .in{max-width:1300px;margin:0 auto}
+.carta-head{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:2.5rem}
+.carta h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6vw,5.6rem);line-height:.95;color:var(--ladrillo)}
+.carta-head p{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.1rem;max-width:30ch;text-align:right}
+.carta-grid{display:grid;grid-template-columns:8fr 4fr;gap:clamp(1.5rem,3vw,3rem);align-items:start}
+
+table.tabla{width:100%;border-collapse:collapse;font-family:var(--cond);background:var(--blanco);border:3px solid var(--negro)}
+.tabla caption{caption-side:top;text-align:left;background:var(--verde);color:var(--crema);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:1.25rem;padding:.7rem 1rem;border:3px solid var(--negro);border-bottom:0}
+.tabla th{background:var(--negro);color:var(--crema);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.92rem;padding:.55rem .8rem;text-align:right;white-space:nowrap}
+.tabla th:nth-child(1),.tabla th:nth-child(2){text-align:left}
+.tabla td{padding:.8rem .8rem;border-top:1.5px solid rgba(26,21,18,.18);vertical-align:top;text-align:right;font-weight:700;font-size:1.25rem;white-space:nowrap}
+.tabla tbody tr:nth-child(even){background:#f5efe6}
+.tabla td.pos{text-align:left;width:3.2rem;color:var(--ladrillo);font-weight:800;font-size:1.4rem}
+.tabla td.pz{text-align:left;white-space:normal}
+.tabla td.pz b{display:block;text-transform:uppercase;font-weight:800;font-size:1.35rem;letter-spacing:.02em}
+.tabla td.pz span{display:block;font-family:var(--text);font-weight:400;font-size:.95rem;color:#4a3f38;line-height:1.35;margin-top:.15rem}
+.tabla td.na{color:rgba(26,21,18,.3)}
+.tabla tr.top td.pos{color:var(--negro)}
+.tabla tr.top{background:var(--amarillo) !important}
+.tabla + .tabla{margin-top:2rem}
+
+.carta-side figure{border:3px solid var(--negro);background:var(--negro)}
+.carta-side img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.carta-side figcaption{color:var(--crema);font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.7rem .9rem;font-size:1.05rem;line-height:1.2}
+.carta-side figure + figure{margin-top:1.5rem}
+.faina{background:var(--salmon);border:3px solid var(--negro);padding:1.3rem 1.3rem 1.4rem;margin-top:1.5rem;box-shadow:6px 6px 0 var(--negro)}
+.faina h3{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1}
+.faina p{margin-top:.6rem;font-size:1.02rem}
+
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,3rem);margin-top:clamp(3rem,6vw,5rem);border-top:3px solid var(--negro);padding-top:2.2rem}
+.extras h3{font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--ladrillo);margin-bottom:1rem;line-height:1}
+.extras ul{list-style:none}
+.extras li{display:flex;align-items:baseline;gap:.5rem;padding:.42rem 0;font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:1.12rem;letter-spacing:.02em}
+.extras li::after{content:"";order:2;flex:1;border-bottom:2px dotted rgba(26,21,18,.4);transform:translateY(-.25em)}
+.extras li em{order:3;font-style:normal;font-weight:800}
+.extras li small{display:block;font-family:var(--text);text-transform:none;font-weight:400;font-size:.85rem;color:#4a3f38}
+.extras .sub{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.95rem;color:var(--verde);margin:1.2rem 0 .2rem}
+.rappi{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:3rem;background:var(--negro);color:var(--crema);padding:1.4rem 1.6rem}
+.rappi p{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.1}
+.rappi p span{color:var(--salmon)}
+
+/* ---------- banda foto ---------- */
+.banda{position:relative;height:clamp(420px,70vh,720px);overflow:hidden;background:var(--negro)}
+.banda img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.banda blockquote{position:absolute;left:clamp(1rem,4vw,3rem);bottom:clamp(1.5rem,4vw,3rem);max-width:min(760px,90%);background:var(--blanco);border:3px solid var(--negro);padding:1.2rem 1.5rem;box-shadow:8px 8px 0 var(--negro)}
+.banda blockquote p{font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.9rem);line-height:1.05;color:var(--negro)}
+.banda blockquote cite{display:block;margin-top:.6rem;font-style:normal;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ladrillo)}
+
+/* ---------- donde ---------- */
+.donde{background:var(--verde);color:var(--crema);padding:clamp(4rem,9vw,8rem) clamp(1rem,4vw,3rem)}
+.donde .in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4.5rem);align-items:stretch}
+.donde h2{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,4.6rem);line-height:1;color:var(--crema)}
+.donde .dir{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.1;margin-top:1.3rem;color:var(--amarillo)}
+.fixture{margin-top:2rem;border-top:2px solid rgba(243,233,214,.3)}
+.fixture div{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:.85rem 0;border-bottom:2px solid rgba(243,233,214,.3);font-family:var(--cond);text-transform:uppercase;letter-spacing:.04em;font-size:1.2rem}
+.fixture dt{font-weight:600}
+.fixture dd{font-weight:800}
+.fixture .off dd{color:var(--salmon)}
+.donde .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.donde .note{margin-top:1.3rem;font-size:1rem;color:rgba(243,233,214,.8);max-width:40ch}
+.map{border:3px solid var(--negro);min-height:440px;background:#183329;box-shadow:10px 10px 0 var(--negro)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:grayscale(.55) sepia(.25) contrast(1.05)}
+
+/* ---------- footer ---------- */
+footer{background:var(--negro);color:var(--crema);padding:2.4rem clamp(1rem,4vw,3rem)}
+footer .in{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+footer img{height:64px;width:auto}
+footer p{font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:1rem;line-height:1.3}
+footer nav{margin-left:auto;display:flex;gap:1.5rem}
+footer nav a{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--salmon)}
+footer nav a:hover{color:var(--crema)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .corner{max-width:200px}
+  .corner b{font-size:1.2rem}
+}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .hero{min-height:auto;padding-top:1.2rem}
+  .shield{--h:auto;width:min(88vw,520px);height:auto}
+  .wordmark{top:58%}
+  .wordmark h1{font-size:clamp(3.6rem,19vw,8rem)}
+  .corners{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px;margin-top:1.2rem}
+  .corner{position:static;max-width:none;text-align:left;padding:.7rem .8rem}
+  .corner b{font-size:1.1rem}
+  .corner span{font-size:.82rem}
+  .esquina .in,.donde .in,.carta-grid{grid-template-columns:1fr}
+  .carta-head{grid-template-columns:1fr}
+  .carta-head p{text-align:left}
+  .carta-side{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .carta-side figure + figure{margin-top:0}
+  .faina{grid-column:1/-1;margin-top:0}
+  .extras{grid-template-columns:1fr}
+}
+@media (min-width:901px){ .corners{display:contents} }
+@media (max-width:560px){
+  .nav .logo img{height:44px}
+  .nav .logo span{display:none}
+  .nav .btn{font-size:.95rem}
+  .hero-cta .btn{flex:1 1 100%}
+  .tabla th,.tabla td{padding:.6rem .45rem}
+  .tabla td{font-size:1.05rem}
+  .tabla td.pos{width:2rem;font-size:1.15rem}
+  .tabla td.pz b{font-size:1.12rem}
+  .tabla td.pz span{font-size:.86rem}
+  .tabla th{font-size:.78rem;letter-spacing:.04em}
+  .wall{grid-auto-rows:62px;gap:6px}
+  .banda blockquote{right:1rem}
+  .map,.map iframe{min-height:340px}
+  footer nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.wall img{transition:none}
+}
+</style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-screen flex flex-col">
+<body>
 
-    <!-- Header fijo -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b-2 border-light-on-surface">
-      <div class="h-1.5 w-full bg-light-primary-container"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 lg:h-20 flex items-center justify-between gap-4">
-        <a href="#inicio" class="flex items-center gap-3 shrink-0" aria-label="CANCHERA PIZZA Inicio">
-          <!-- Escudo CANCHERA: blanco con franjas verticales rojo coral y la palabra CANCHERA -->
-          <img src="images/logo.jpg" alt="" width="48" height="48" class="w-12 h-12 rounded-full shrink-0">
-          <div class="flex flex-col">
-            <span data-design-text-token="title-lg" class="font-display text-title-lg uppercase tracking-tight text-light-on-surface leading-none">CANCHERA</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary leading-none">Pizza · Fútbol · Vermut</span>
-          </div>
-        </a>
-
-        <!-- Navegación desktop -->
-        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-8">
-          <a href="#la-pizza" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface hover:text-light-primary transition-colors duration-state-change">La Pizza</a>
-          <a href="#partidos" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Partidos</a>
-          <a href="#reservas" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Reservas</a>
-          <a href="#ubicacion" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Ubicación</a>
-        </nav>
-
-        <div class="flex items-center gap-3">
-          <!-- COMPONENT: button-with-icon -->
-          <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary border-2 border-light-on-surface px-4 py-2 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-            <span data-design-text-token="label-lg">Reservar por WhatsApp</span>
-          </a>
-
-          <!-- COMPONENT: button-icon (mobile toggle) -->
-          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface rounded hover:bg-light-surface-container-high transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Menú móvil desplegable -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t-2 border-light-on-surface bg-light-surface-container-low px-4 py-4">
-        <nav class="flex flex-col gap-3" aria-label="Navegación móvil">
-          <a href="#la-pizza" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface py-1.5 border-b border-light-outline-variant">La Pizza</a>
-          <a href="#partidos" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface py-1.5 border-b border-light-outline-variant">Partidos</a>
-          <a href="#reservas" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface py-1.5 border-b border-light-outline-variant">Reservas</a>
-          <a href="#ubicacion" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-light-on-surface py-1.5 border-b border-light-outline-variant">Ubicación</a>
-          <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary border-2 border-light-on-surface px-4 py-2.5 rounded font-headline text-label-lg uppercase tracking-wider mt-1">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-            <span data-design-text-token="label-lg">Reservar por WhatsApp</span>
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="inicio" class="flex-1">
-
-      <!-- Hero dividido -->
-      <section class="bg-light-surface border-b-2 border-light-on-surface">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <!-- Columna izquierda -->
-            <div class="lg:col-span-7 flex flex-col gap-6">
-              <div class="flex items-center gap-3">
-                <!-- COMPONENT: badge-status -->
-                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container border border-light-on-surface font-label text-label-md uppercase">
-                  <span data-design-text-token="label-md">Chapinero · Bogotá</span>
-                </span>
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Club de Barrio Porteño</span>
-              </div>
-
-              <!-- COMPONENT: typography-display -->
-              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-on-surface text-balance">Pizza porteña y fútbol</h1>
-
-              <!-- COMPONENT: typography-body -->
-              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Al molde y con mucha cancheritud. Venite a la esquina futbolera de Chapinero por una muzza bien cargada, fainá crocante, fernet tirado y vermut frío.</p>
-
-              <div class="flex flex-wrap items-center gap-4 pt-2">
-                <!-- COMPONENT: button-primary -->
-                <a href="https://drive.google.com/file/d/16p5Nknw27E-x2soANWLwswg84fsloJUP/view" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary border-2 border-light-on-surface px-6 py-3 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-                  <span data-design-text-token="label-lg">Ver menú</span>
-                </a>
-
-                <!-- COMPONENT: button-secondary -->
-                <a href="https://www.rappi.com.co/restaurantes/900463678" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface px-6 py-3 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delivery_dining</span>
-                  <span data-design-text-token="label-lg">Pedir en Rappi</span>
-                </a>
-              </div>
-
-              <!-- Franja editorial de revista deportiva -->
-              <div class="grid grid-cols-3 border-2 border-light-on-surface bg-light-surface-container-low rounded overflow-hidden mt-2">
-                <div class="p-3 sm:p-4 border-r-2 border-light-on-surface">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary block">Estilo</span>
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Al molde</span>
-                </div>
-                <div class="p-3 sm:p-4 border-r-2 border-light-on-surface">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary block">Barra</span>
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Fernet y Vermut</span>
-                </div>
-                <div class="p-3 sm:p-4">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary block">Tribuna</span>
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Fútbol en vivo</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Columna derecha: foto vertical alta -->
-            <div class="lg:col-span-5">
-              <div class="relative border-2 border-light-on-surface rounded overflow-hidden bg-dark-surface">
-                <div class="relative w-full aspect-[3/4] overflow-hidden"><img src="images/hero.jpg" alt="Porción de pizza al molde de Canchera con el queso estirándose" class="absolute top-0 left-1/2 -translate-x-1/2 h-[133.4%] w-auto max-w-none"></div>
-                <div class="bg-dark-surface text-dark-on-surface border-t-2 border-light-on-surface px-4 py-3 flex items-center justify-between gap-4">
-                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary">Edición Chapinero</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Le tiran queso a lo loco</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- La pizza: muzza, pizza con fainá, fernet y vermut (sin precios) -->
-      <section id="la-pizza" class="bg-light-surface-container-low border-b-2 border-light-on-surface py-12 lg:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 lg:mb-10 pb-4 border-b-2 border-light-on-surface">
-            <div>
-              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary block mb-1">La Cancha Titular</span>
-              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md uppercase text-light-on-surface">La pizza y la barra</h2>
-            </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">
-              Pizza porteña al molde, con masa alta y esponjosa y queso a lo loco. Los clásicos que se comen en Buenos Aires, hechos para compartir.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            <!-- Tarjeta 1: Muzza -->
-            <!-- COMPONENT: card-elevated -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-lowest border-2 border-light-on-surface rounded overflow-hidden h-full">
-              <div class="aspect-[4/3] w-full border-b-2 border-light-on-surface overflow-hidden">
-                <img src="images/muzza.jpg" style="object-position:50% 0" alt="Pizza al molde de muzzarella con aceitunas verdes" class="w-full h-full object-cover">
-              </div>
-              <div class="p-5 flex flex-col gap-2 flex-1">
-                <header>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Al molde</span>
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">Muzza</h3>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">La reina de la pizzería porteña: masa alta y esponjosa, montañas de queso y aceitunas. No necesita más.</p>
-              </div>
-            </article>
-
-            <!-- Tarjeta 2: Pizza con fainá -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-lowest border-2 border-light-on-surface rounded overflow-hidden h-full">
-              <div class="aspect-[4/3] w-full border-b-2 border-light-on-surface overflow-hidden">
-                <img src="images/faina.jpg" alt="Porción de pizza porteña acompañada de fainá a caballo" class="w-full h-full object-cover">
-              </div>
-              <div class="p-5 flex flex-col gap-2 flex-1">
-                <header>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">A caballo</span>
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">Pizza con fainá</h3>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">La combineta de Buenos Aires: tortilla de garbanzo arriba de tu porción. Suena raro, pero es todo lo que va.</p>
-              </div>
-            </article>
-
-            <!-- Tarjeta 3: Fernet -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-lowest border-2 border-light-on-surface rounded overflow-hidden h-full">
-              <div class="aspect-[4/3] w-full border-b-2 border-light-on-surface overflow-hidden">
-                <img src="images/fernet.jpg" style="object-position:50% 100%" alt="Vaso largo de fernet con hielo" class="w-full h-full object-cover">
-              </div>
-              <div class="p-5 flex flex-col gap-2 flex-1">
-                <header>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">De la barra</span>
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">Fernet</h3>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Con hielo y cola, como manda la tradición. El compañero de la pizza y de la previa del partido.</p>
-              </div>
-            </article>
-
-            <!-- Tarjeta 4: Vermut -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-lowest border-2 border-light-on-surface rounded overflow-hidden h-full">
-              <div class="aspect-[4/3] w-full border-b-2 border-light-on-surface overflow-hidden">
-                <img src="images/g2.jpg" style="object-position:50% 0" alt="Mesa larga con pizzas, vermut y cerveza en Canchera" class="w-full h-full object-cover">
-              </div>
-              <div class="p-5 flex flex-col gap-2 flex-1">
-                <header>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Aperitivo</span>
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">Vermut</h3>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">El aperitivo de la esquina futbolera, para brindar en la mesa larga con tu gente antes del pitazo.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Promo del mediodía (texto y precio editables) -->
-      <section class="bg-light-surface border-b-2 border-light-on-surface py-12 lg:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="bg-light-primary-container text-light-on-primary-container border-2 border-light-on-surface rounded p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-8 flex flex-col gap-3">
-              <span data-design-text-token="label-md" class="font-label text-label-md uppercase inline-block bg-light-on-surface text-light-surface px-3 py-1 rounded-sm w-fit">Promo del mediodía</span>
-              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase">Muzza personal de 4 porciones</h2>
-              <p data-design-text-token="body-lg" class="font-body text-body-lg max-w-prose text-pretty">Donde hay montañas de queso, hay una rica muzza. Por tiempo limitado, de lunes a viernes entre las 12:30 y las 3 pm.</p>
-            </div>
-            <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-center gap-3 border-t-2 lg:border-t-0 lg:border-l-2 border-light-on-primary-container pt-4 lg:pt-0 lg:pl-8">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Valor promo</span>
-              <span data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md uppercase tabular-nums">$19.000</span>
-              <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface px-5 py-2.5 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-surface-container-high transition-colors duration-state-change">
-                <span data-design-text-token="label-lg">Consultar por WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Partidos y fechas (fondo negro de revista deportiva) -->
-      <section id="partidos" class="bg-dark-surface text-dark-on-surface border-b-2 border-light-on-surface py-12 lg:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
-            <div class="lg:col-span-6 flex flex-col gap-4">
-              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary">Cartelera del Club</span>
-              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md uppercase text-dark-on-surface text-balance">Vení a ver el partido en Canchera.</h2>
-              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
-                Acá los partidos se gritan como en la tribuna: pizza, fernet y vermut con la camiseta puesta. Para los grupos, reservá por WhatsApp.
-              </p>
-            </div>
-            <div class="lg:col-span-6">
-              <div class="border-2 border-dark-outline-variant rounded overflow-hidden">
-                <img src="images/festejo.jpg" style="object-position:50% 58%" alt="Hinchas festejando un partido en Canchera Pizza" class="w-full aspect-[16/9] object-cover">
-              </div>
-            </div>
-          </div>
-
-          <!-- Tarjetas de eventos editables -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <!-- Evento 1: Finales -->
-            <!-- COMPONENT: card-action -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded p-6 gap-4 h-full">
-              <header class="flex flex-col gap-1">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary">Fútbol en pantalla</span>
-                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-dark-on-surface">Finales y clásicos</h3>
-              </header>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">Las finales y los partidos grandes se ven en Canchera, como la final de la Copa Argentina entre Boca y Platense. Se viene la final de tu equipo: jugala acá.</p>
-              <footer class="pt-3 border-t border-dark-outline-variant flex items-center justify-between">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">Reservas para grupos</span>
-                <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary hover:underline">Reservar</a>
-              </footer>
-            </article>
-
-            <!-- Evento 2: Homenajes -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded p-6 gap-4 h-full">
-              <header class="flex flex-col gap-1">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary">Fechas del fútbol</span>
-                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-dark-on-surface">Noches de homenaje</h3>
-              </header>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">El #10del10 con partidos de Maradona y Messi todo el día, la despedida de Leo y el cumple del Diego con un altar para homenajearlo.</p>
-              <footer class="pt-3 border-t border-dark-outline-variant flex items-center justify-between">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">Homenajes</span>
-                <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary hover:underline">Reservar</a>
-              </footer>
-            </article>
-
-            <!-- Evento 3: Ñoquis del 29 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded p-6 gap-4 h-full">
-              <header class="flex flex-col gap-1">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary">Tradición del 29</span>
-                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-dark-on-surface">Ñoquis del 29</h3>
-              </header>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">Junto con Sur Vermutería salimos a la cancha para que nadie en Bogotá se quede sin su plato de ñoquis: Sur pone los ñoquis, Canchera las salsas.</p>
-              <footer class="pt-3 border-t border-dark-outline-variant flex items-center justify-between">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">Con Sur Vermutería</span>
-                <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-primary hover:underline">Reservar</a>
-              </footer>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Reservas para grupos y fiestas de fin de año -->
-      <section id="reservas" class="bg-light-surface border-b-2 border-light-on-surface py-12 lg:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="border-2 border-light-on-surface bg-light-surface-container-lowest rounded p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 flex flex-col gap-3">
-              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary">Mesa Larga y Festejos</span>
-              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-on-surface">Reservas para grupos y fiestas de fin de año</h2>
-              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                Tu fiesta de fin de año es en la esquina futbolera de Bogotá. Venite a celebrar con pizza, fernet y vermut: escribinos por WhatsApp y armamos la mesa larga para tu grupo.
-              </p>
-            </div>
-            <div class="lg:col-span-4 flex lg:justify-end">
-              <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary border-2 border-light-on-surface px-6 py-3.5 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change w-full sm:w-auto">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-                <span data-design-text-token="label-lg">Reservar por WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Nosotros: el club de barrio de Chapinero -->
-      <section class="bg-light-surface-container-low border-b-2 border-light-on-surface py-12 lg:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div class="lg:col-span-6">
-              <div class="border-2 border-light-on-surface rounded overflow-hidden">
-                <img src="images/barra.jpg" style="object-position:50% 40%" alt="Interior del club de barrio Canchera Pizza en Chapinero" class="w-full aspect-[4/3] object-cover">
-              </div>
-            </div>
-            <div class="lg:col-span-6 flex flex-col gap-4">
-              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary">Nosotros</span>
-              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md uppercase text-light-on-surface">El club de barrio de Chapinero</h2>
-              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
-                Pizza porteña y fútbol: así se cancherea en Bogotá. Banderines, camisetas y la mística de los clubes de barrio, en una esquina de Chapinero.
-              </p>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Una vez adentro, nadie te dice cuándo terminar el plan. Podés venir con quien se te cante: con amigos, con la familia o con la camiseta de tu equipo.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Galería de Instagram -->
-      <section id="instagram" class="bg-light-surface border-b-2 border-light-on-surface py-12 lg:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary block mb-1">En la cancha</span>
-              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-on-surface">Seguinos en @cancherapizza</h2>
-            </div>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface px-5 py-2.5 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-surface-container-high transition-colors duration-state-change w-fit">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
-              <span data-design-text-token="label-lg">Ir a @cancherapizza</span>
-            </a>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/g1.jpg" alt="Altar a Maradona en Canchera" loading="lazy" class="w-full aspect-square object-cover"></a>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/g4.jpg" alt="Hincha de Boca festejando en Canchera" loading="lazy" class="w-full aspect-square object-cover"></a>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/g3.jpg" alt="Barra de Canchera con el escudo del club" loading="lazy" class="w-full aspect-square object-cover"></a>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/promo.jpg" alt="Muzza de Canchera con el queso estirándose" loading="lazy" class="w-full aspect-square object-cover"></a>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/g5.jpg" alt="Afiche Hinchas de los Ñoquis, Sur y Canchera" loading="lazy" class="w-full aspect-square object-cover"></a>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/g6.jpg" alt="El 10 del 10 en Canchera" loading="lazy" class="w-full aspect-square object-cover"></a>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/g7.jpg" alt="Porción de fainá" loading="lazy" class="w-full aspect-square object-cover"></a>
-            <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" class="block border-2 border-light-on-surface rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change"><img src="images/g8.jpg" alt="Menú de Canchera junto a una foto de Maradona" loading="lazy" class="w-full aspect-square object-cover"></a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Ubicación y horario -->
-      <section id="ubicacion" class="bg-light-surface-container-low py-12 lg:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="mb-8">
-            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary block mb-1">La Esquina Futbolera</span>
-            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md uppercase text-light-on-surface">Ubicación y horario</h2>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <!-- Tarjeta con mapa -->
-            <div class="lg:col-span-7 border-2 border-light-on-surface rounded bg-light-surface-container-lowest overflow-hidden flex flex-col">
-              <div class="relative flex-1 min-h-72 border-b-2 border-light-on-surface"><iframe src="https://maps.google.com/maps?q=Calle%2059%20%234-15%2C%20Chapinero%2C%20Bogot%C3%A1&z=16&output=embed" title="Mapa de Canchera Pizza, Calle 59 # 4-15, Chapinero, Bogotá" class="absolute inset-0 w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-              <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary block">Dirección</span>
-                  <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Calle 59 # 4-15, Chapinero, Bogotá</p>
-                </div>
-                <a href="https://maps.google.com/?q=Calle+59+%23+4-15,+Chapinero,+Bogot%C3%A1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-low text-light-on-surface border-2 border-light-on-surface px-4 py-2 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-surface-container-high transition-colors duration-state-change shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                  <span data-design-text-token="label-lg">Cómo llegar</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Horarios -->
-            <div class="lg:col-span-5 border-2 border-light-on-surface rounded bg-light-surface-container-lowest p-6 flex flex-col justify-between gap-6">
-              <div>
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary block mb-2">Horarios de atención</span>
-                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-light-on-surface mb-4">Cuándo venís</h3>
-
-                <dl class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
-                  <div class="py-3 flex items-center justify-between gap-4">
-                    <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Mar a Jue</dt>
-                    <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">12:30 pm a 10:30 pm</dd>
-                  </div>
-                  <div class="py-3 flex items-center justify-between gap-4">
-                    <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Vie y Sáb</dt>
-                    <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">12:30 pm a 11:00 pm</dd>
-                  </div>
-                  <div class="py-3 flex items-center justify-between gap-4">
-                    <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dom</dt>
-                    <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">12:00 m a 5:00 pm</dd>
-                  </div>
-                  <div class="py-3 flex items-center justify-between gap-4">
-                    <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lunes</dt>
-                    <dd data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary">Cerrado</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary border-2 border-light-on-surface px-5 py-3 rounded font-headline text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-                <span data-design-text-token="label-lg">Escribir por WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-dark-surface text-dark-on-surface border-t-2 border-light-on-surface">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <div class="flex items-center gap-4">
-          <img src="images/logo.jpg" alt="" width="48" height="48" class="w-12 h-12 rounded-full shrink-0">
-          <div>
-            <p data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-dark-on-surface">CANCHERA PIZZA</p>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Calle 59 # 4-15, Chapinero, Bogotá</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-6">
-          <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener noreferrer" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">Instagram</a>
-          <a href="https://wa.me/573132648910" target="_blank" rel="noopener noreferrer" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">WhatsApp</a>
-          <a href="https://www.rappi.com.co/restaurantes/900463678" target="_blank" rel="noopener noreferrer" data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">Rappi</a>
-        </div>
-      </div>
-
-      <div class="border-t border-dark-outline-variant">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">© CANCHERA PIZZA. Todos los derechos reservados.</p>
-          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary">Pizza, fútbol y vermut</p>
-        </div>
-      </div>
-    </footer>
-
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#inicio" aria-label="Canchera Pizza, inicio">
+      <img src="img/escudo.png" alt="Escudo de Canchera Pizza" width="749" height="798">
+      <span>Canchera<small>Pizza porteña</small></span>
+    </a>
+    <ul>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#esquina">La esquina</a></li>
+      <li><a href="#donde">Dónde estamos</a></li>
+    </ul>
+    <a class="btn btn-wa" href="https://wa.me/573132648910?text=Hola%20Canchera%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a>
   </div>
+</header>
 
-  <script>
-    (function () {
-      var toggle = document.getElementById('mobile-menu-toggle');
-      var menu = document.getElementById('mobile-menu');
-      if (toggle && menu) {
-        toggle.addEventListener('click', function () {
-          var isHidden = menu.classList.contains('hidden');
-          menu.classList.toggle('hidden');
-          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        });
-      }
-    })();
-  </script>
+<main>
+<section class="hero" id="inicio">
+  <div class="stage">
+    <div class="shield" aria-hidden="true">
+      <div class="rim"></div>
+      <div class="rim2"></div>
+      <div class="media">
+        <video id="heroVideo" src="img/hero.mp4" muted playsinline preload="auto"></video>
+      </div>
+    </div>
+    <div class="wordmark">
+      <h1>Canchera</h1>
+      <p>Pizza, fútbol y vermut</p>
+    </div>
+    <div class="corners">
+      <div class="corner c-tl"><b>La esquina futbolera de Bogotá</b><span>Todos los partidos</span></div>
+      <div class="corner c-tr"><b>Calle 59 #4-15</b><span>Chapinero Alto</span></div>
+      <div class="corner c-bl"><b>Pizza porteña al molde</b><span>Con fainá encima</span></div>
+      <div class="corner c-br"><b>Martes a domingo</b><span>Lunes cerrado</span></div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-wa" href="https://wa.me/573132648910?text=Hola%20Canchera%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Escribinos por WhatsApp
+    </a>
+    <a class="btn btn-crema" href="#carta">Ver la carta</a>
+  </div>
+</section>
 
+<section class="esquina" id="esquina">
+  <div class="in">
+    <div>
+      <h2>La esquina futbolera de Bogotá</h2>
+      <p class="quote">¿Clubes de barrio en Bogotá? Sehh, acá servimos pizza y vemos fútbol, qué más querés.</p>
+      <dl class="facts">
+        <div><dt>En pantalla</dt><dd>Todos los partidos</dd></div>
+        <div><dt>Para brindar</dt><dd>Vermut y fernet</dd></div>
+        <div><dt>Reservas</dt><dd>Solo grupos, por WhatsApp</dd></div>
+        <div><dt>A domicilio</dt><dd>Por Rappi</dd></div>
+      </dl>
+    </div>
+    <div class="wall">
+      <figure class="w1"><img src="img/barra-letrero.jpg" alt="La barra de Canchera con el letrero de letras y la cafetera" loading="lazy"></figure>
+      <figure class="w2"><img src="img/hinchada.jpg" alt="Hinchas con la camiseta argentina en la puerta de Canchera" loading="lazy"></figure>
+      <figure class="w3"><img src="img/fernet.webp" alt="Cliente con un fernet con coca frente a la pared de banderines" loading="lazy"></figure>
+      <figure class="w4"><img src="img/banderines.jpg" alt="Mesa bajo la pared de banderines de clubes argentinos" loading="lazy"></figure>
+      <figure class="w5"><img src="img/mesa-escudo.jpg" alt="Mesa con empanadas, aceitunas y coca cola" loading="lazy"></figure>
+      <figure class="w6"><img src="img/mundial.jpg" alt="Gente viendo el partido en Canchera" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
 
-</body></html>
+<section class="carta" id="carta">
+  <div class="in">
+    <div class="carta-head">
+      <h2>Las clásicas de Buenos Aires</h2>
+      <p>Pizza porteña al molde, con mucho queso. Grande de 8 porciones, pequeña de 4.</p>
+    </div>
+
+    <div class="carta-grid">
+      <div>
+        <table class="tabla">
+          <caption>Tabla de posiciones</caption>
+          <thead><tr><th>Pos</th><th>Pizza</th><th>Grande</th><th>Pequeña</th><th>Porción</th></tr></thead>
+          <tbody>
+            <tr class="top"><td class="pos">1</td><td class="pz"><b>Fugazzeta</b><span>Cubierta de cebolla y rellena de abundante queso mozzarella</span></td><td>$70.000</td><td class="na">—</td><td>$13.500</td></tr>
+            <tr><td class="pos">2</td><td class="pz"><b>Jamón y morrones</b><span>Con mozzarella, jamón natural y pimentón asado</span></td><td>$78.000</td><td>$43.000</td><td class="na">—</td></tr>
+            <tr><td class="pos">3</td><td class="pz"><b>Muzzarella</b><span>Abundante queso mozzarella y salsa de tomate con ajo y orégano</span></td><td>$55.000</td><td>$30.000</td><td class="na">—</td></tr>
+            <tr><td class="pos">4</td><td class="pz"><b>Napolitana</b><span>Con mozzarella, rodajas de tomate fresco, ajo y perejil</span></td><td>$63.000</td><td>$33.000</td><td class="na">—</td></tr>
+            <tr><td class="pos">5</td><td class="pz"><b>Calabresa</b><span>Con mozzarella y chorizo calabrés, es algo picante</span></td><td>$69.000</td><td>$36.000</td><td class="na">—</td></tr>
+            <tr><td class="pos">6</td><td class="pz"><b>Cancha</b><span>Con salsa de tomate, ajo, perejil, orégano y aceite de oliva</span></td><td>$43.000</td><td>$23.000</td><td class="na">—</td></tr>
+            <tr><td class="pos">7</td><td class="pz"><b>Fugazza</b><span>Con cebolla, queso parmesano rallado y orégano</span></td><td>$37.000</td><td>$20.000</td><td class="na">—</td></tr>
+            <tr><td class="pos">8</td><td class="pz"><b>Anchoas</b><span>Salsa de tomate con ajo, perejil, orégano y anchoas enteras</span></td><td>$53.000</td><td>$27.000</td><td class="na">—</td></tr>
+            <tr><td class="pos">9</td><td class="pz"><b>Fainá</b><span>Pizza de harina de garbanzos. En Buenos Aires se come encima de la pizza</span></td><td class="na">—</td><td class="na">—</td><td>$6.000</td></tr>
+          </tbody>
+        </table>
+
+        <table class="tabla">
+          <caption>Las de la casa</caption>
+          <thead><tr><th>Pos</th><th>Pizza</th><th>Grande</th><th>Pequeña</th></tr></thead>
+          <tbody>
+            <tr><td class="pos">1</td><td class="pz"><b>Chacarita</b><span>Con mozzarella, jamón serrano, rúgula, tomates asados y queso cottage</span></td><td>$72.000</td><td>$38.000</td></tr>
+            <tr><td class="pos">2</td><td class="pz"><b>Diego Armando</b><span>Con mozzarella, ricota, brevas y tocineta</span></td><td>$62.000</td><td>$29.000</td></tr>
+            <tr><td class="pos">3</td><td class="pz"><b>Alo Hawaii</b><span>Con mozzarella, jamón natural y mermelada de piña de la casa</span></td><td>$60.000</td><td>$32.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="carta-side">
+        <figure>
+          <img src="img/fugazzeta.jpg" alt="Pizza al molde de Canchera con queso y aceitunas" loading="lazy">
+          <figcaption>Al molde y con mucho queso</figcaption>
+        </figure>
+        <figure>
+          <img src="img/faina-plato.jpg" alt="Porción de fainá sobre un plato de metal" loading="lazy">
+          <figcaption>Fainá, simplemente canchera</figcaption>
+        </figure>
+        <div class="faina">
+          <h3>Fainá encima</h3>
+          <p>En Buenos Aires la fainá se pone arriba de la porción de pizza. Pedí una porción por $6.000 y comela así.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="extras">
+      <div>
+        <h3>Para arrancar</h3>
+        <ul>
+          <li>Empanada de carne<em>$8.000</em></li>
+          <li>Empanada de jamón y queso<em>$8.000</em></li>
+          <li>Aceitunas aliñadas<em>$24.000</em></li>
+          <li><span>Pan y queso<small>Queso cottage con tomates cherry asados y pan de pizza</small></span><em>$24.000</em></li>
+        </ul>
+        <p class="sub">Postres</p>
+        <ul>
+          <li>Chocotorta<em>$17.000</em></li>
+          <li>Alfajor blanco o negro<em>$7.500</em></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Vermut y fernet</h3>
+        <ul>
+          <li>Vermucito Cinzano rosso o bianco<em>$20.000</em></li>
+          <li>Jarra Cinzano 250 ml<em>$70.000</em></li>
+          <li>Jarra Cinzano 500 ml<em>$130.000</em></li>
+          <li>Fernet con coca<em>$38.000</em></li>
+          <li>Fernet con coca Peregrino 700 ml<em>$80.000</em></li>
+          <li>Aperol spritz<em>$25.000</em></li>
+        </ul>
+        <p class="sub">Vino</p>
+        <ul>
+          <li>Copa de la casa, blanco o tinto<em>$19.000</em></li>
+          <li>Marqués de la Colina malbec<em>$80.000</em></li>
+          <li>Marqués de la Colina torrontés<em>$80.000</em></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cerveza y café</h3>
+        <ul>
+          <li>Club Colombia rubia o roja<em>$10.000</em></li>
+          <li>Stella Artois<em>$12.000</em></li>
+          <li>Michelob Ultra<em>$9.000</em></li>
+        </ul>
+        <p class="sub">Sin alcohol</p>
+        <ul>
+          <li>Agua con o sin gas<em>$7.500</em></li>
+          <li>Coca cola, zero, Sprite, ginger<em>$8.000</em></li>
+        </ul>
+        <p class="sub">Café</p>
+        <ul>
+          <li>Espresso, lágrima, americano<em>$7.000</em></li>
+          <li>Capuchino, cortado<em>$8.000</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rappi">
+      <p>¿Te quedás en casa? <span>Pedila por Rappi.</span></p>
+      <a class="btn btn-wa" href="https://www.rappi.com.co/restaurantes/900463678" target="_blank" rel="noopener">Pedir en Rappi</a>
+    </div>
+  </div>
+</section>
+
+<section class="banda" aria-label="Pizza de Canchera">
+  <img src="img/mesa-partido.webp" alt="Amigos sirviéndose una napolitana en Canchera" loading="lazy">
+  <blockquote>
+    <p>Pizza con toneladas de queso y toneladas de cancheros.</p>
+    <cite>@cancherapizza</cite>
+  </blockquote>
+</section>
+
+<section class="donde" id="donde">
+  <div class="in">
+    <div>
+      <h2>Venite a cancherear</h2>
+      <p class="dir">Calle 59 #4-15<br>Chapinero Alto, Bogotá</p>
+      <dl class="fixture">
+        <div><dt>Martes a jueves</dt><dd>12:30 a 10:30 pm</dd></div>
+        <div><dt>Viernes y sábado</dt><dd>12:30 a 11 pm</dd></div>
+        <div><dt>Domingo</dt><dd>12 a 5 pm</dd></div>
+        <div class="off"><dt>Lunes</dt><dd>Cerrado</dd></div>
+      </dl>
+      <div class="acts">
+        <a class="btn btn-wa" href="https://wa.me/573132648910?text=Hola%20Canchera%2C%20quiero%20reservar%20para%20un%20grupo" target="_blank" rel="noopener">Reservar para un grupo</a>
+        <a class="btn btn-crema" href="https://www.google.com/maps/search/?api=1&query=Calle+59+%234-15+Chapinero+Bogot%C3%A1" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <p class="note">Las reservas son solo para grupos, por WhatsApp al +57 313 264 8910.</p>
+    </div>
+    <div class="map">
+      <iframe title="Mapa de Canchera Pizza, Calle 59 #4-15, Bogotá" src="https://maps.google.com/maps?q=Calle%2059%20%234-15%2C%20Chapinero%2C%20Bogot%C3%A1&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <img src="img/escudo.png" alt="Escudo de Canchera Pizza" width="749" height="798" loading="lazy">
+    <p>Canchera Pizza<br>Calle 59 #4-15, Chapinero Alto, Bogotá</p>
+    <nav>
+      <a href="https://www.instagram.com/cancherapizza/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/573132648910" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.rappi.com.co/restaurantes/900463678" target="_blank" rel="noopener">Rappi</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var v=document.getElementById('heroVideo'); if(!v) return;
+  var START=3.6;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ v.remove(); return; }
+  function start(){ v.currentTime=START; v.play().catch(function(){}); }
+  if(v.readyState>=1){ start(); } else { v.addEventListener('loadedmetadata',start); }
+  v.addEventListener('playing',function(){ v.classList.add('on'); });
+  v.addEventListener('timeupdate',function(){ if(v.duration && v.currentTime>v.duration-0.25){ v.currentTime=START; v.play().catch(function(){}); } });
+  v.addEventListener('ended',function(){ v.currentTime=START; v.play().catch(function(){}); });
+})();
+</script>
+</body>
+</html>
